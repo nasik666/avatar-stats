@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Статистика аватаров</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="login-form">
+    <h1>Статистика аватаров</h1>
+    <label for="password">Пароль</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <label class="check"><input id="remember" type="checkbox"> Запомнить на этом устройстве</label>
+    <button type="submit">Открыть</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</main>
+
+<main id="board" hidden>
+  <header>
+    <div>
+      <h1 id="title"></h1>
+      <p id="updated" class="muted"></p>
+    </div>
+    <button id="logout" class="quiet" type="button">Выйти</button>
+  </header>
+  <p id="alert" class="alert" role="status" hidden></p>
+  <ul id="health" class="health" aria-label="Состояние зала"></ul>
+
+  <div class="filters">
+    <label id="hall-box">Зал <select id="hall"></select></label>
+    <div id="ranges" class="segments" role="group" aria-label="Период"></div>
+  </div>
+
+  <section id="tiles" class="tiles" aria-label="Главные числа"></section>
+  <section class="grid">
+    <article class="card wide"><h2>Сеансы по дням</h2><div id="by-day"></div></article>
+    <article class="card"><h2>Кого слушали и спрашивали</h2><div id="avatars"></div></article>
+    <article class="card"><h2>Языки вопросов</h2><div id="langs"></div></article>
+    <article class="card wide"><h2>В какие часы приходят</h2><div id="by-hour"></div></article>
+  </section>
+
+  <section class="card">
+    <h2>Диалоги</h2>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Найти в вопросах и ответах" aria-label="Найти в вопросах и ответах">
+      <label>Персонаж <select id="who"></select></label>
+      <label class="check"><input id="failed" type="checkbox"> Только без ответа</label>
+    </div>
+    <p id="found" class="muted"></p>
+    <ol id="dialogs" class="dialogs"></ol>
+    <button id="more" class="quiet" type="button">Показать ещё</button>
+  </section>
+
+  <section class="card"><h2>Ошибки</h2><ul id="errors" class="errors"></ul></section>
+  <p class="muted note">Сеанс: действия подряд с паузой не больше 2 минут. Это приблизительное число посетителей: двое подряд считаются за один сеанс. Пропажу звука в колонках страница не видит.</p>
+</main>
+<div id="tip" class="tip" hidden></div>
+<noscript>Для этой страницы нужен JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
